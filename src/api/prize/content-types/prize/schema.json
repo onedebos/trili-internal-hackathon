@@ -18,12 +18,6 @@
     "amount": {
       "type": "string",
       "default": "£300 Amazon voucher"
-    },
-    "hackathon": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::hackathon.hackathon",
-      "inversedBy": "prize"
     }
   }
 }

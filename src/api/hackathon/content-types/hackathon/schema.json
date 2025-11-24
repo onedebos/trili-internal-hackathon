@@ -41,20 +41,15 @@
     "is_current": {
       "type": "boolean"
     },
+    "schedule_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::schedule-item.schedule-item"
+    },
     "prizes": {
-      "type": "json"
-    },
-    "schedule_item": {
       "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::schedule-item.schedule-item",
-      "mappedBy": "hackathon"
-    },
-    "prize": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::prize.prize",
-      "mappedBy": "hackathon"
+      "relation": "oneToMany",
+      "target": "api::prize.prize"
     }
   }
 }

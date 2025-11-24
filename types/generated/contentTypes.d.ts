@@ -658,11 +658,10 @@ export interface ApiHackathonHackathon extends Struct.CollectionTypeSchema {
       'api::hackathon.hackathon'
     > &
       Schema.Attribute.Private;
-    prize: Schema.Attribute.Relation<'oneToOne', 'api::prize.prize'>;
-    prizes: Schema.Attribute.JSON;
+    prizes: Schema.Attribute.Relation<'oneToMany', 'api::prize.prize'>;
     publishedAt: Schema.Attribute.DateTime;
-    schedule_item: Schema.Attribute.Relation<
-      'oneToOne',
+    schedule_items: Schema.Attribute.Relation<
+      'oneToMany',
       'api::schedule-item.schedule-item'
     >;
     slug: Schema.Attribute.UID<'title'>;
@@ -692,10 +691,6 @@ export interface ApiPrizePrize extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    hackathon: Schema.Attribute.Relation<
-      'oneToOne',
-      'api::hackathon.hackathon'
-    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::prize.prize'> &
       Schema.Attribute.Private;
@@ -724,10 +719,6 @@ export interface ApiScheduleItemScheduleItem
       Schema.Attribute.Private;
     date: Schema.Attribute.Date & Schema.Attribute.Required;
     description: Schema.Attribute.Text;
-    hackathon: Schema.Attribute.Relation<
-      'oneToOne',
-      'api::hackathon.hackathon'
-    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',

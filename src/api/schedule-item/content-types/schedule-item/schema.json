@@ -29,12 +29,6 @@
     "location_or_link": {
       "type": "string",
       "default": "Google meets link or “TriliTech room”"
-    },
-    "hackathon": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::hackathon.hackathon",
-      "inversedBy": "schedule_item"
     }
   }
 }
