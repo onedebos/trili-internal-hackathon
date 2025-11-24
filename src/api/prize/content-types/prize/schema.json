@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "prizes",
+  "info": {
+    "singularName": "prize",
+    "pluralName": "prizes",
+    "displayName": "Prize"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "position": {
+      "type": "string",
+      "default": "1st place"
+    },
+    "amount": {
+      "type": "string",
+      "default": "£300 Amazon voucher"
+    },
+    "hackathon": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::hackathon.hackathon",
+      "inversedBy": "prize"
+    }
+  }
+}

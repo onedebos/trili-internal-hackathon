@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "schedule_items",
+  "info": {
+    "singularName": "schedule-item",
+    "pluralName": "schedule-items",
+    "displayName": "Schedule Item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "time": {
+      "type": "string",
+      "default": "14:00 UK"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "location_or_link": {
+      "type": "string",
+      "default": "Google meets link or “TriliTech room”"
+    },
+    "hackathon": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::hackathon.hackathon",
+      "inversedBy": "schedule_item"
+    }
+  }
+}
